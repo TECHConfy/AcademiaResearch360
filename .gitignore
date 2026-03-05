@@ -1,0 +1,10 @@
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore VS Code settings
+.vscode/
+
+# NOTE: js/config.js contains your API key.
+# If you plan to make this repo PUBLIC, add it here:
+# js/config.js

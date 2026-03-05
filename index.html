@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Academia 360 – Research Topic Guidance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+      <div class="modal-logo"><div class="brand"><span>ACADEMIA</span><span>3</span><span>60</span></div></div>
+      <h2>Welcome Back</h2>
+      <p class="sub">Sign in to your account</p>
+      <div class="form-group"><label>Email Address</label><input type="text" id="login-email" placeholder="you@example.com" /></div>
+      <div class="form-group"><label>Password</label><input type="password" id="login-password" placeholder="Enter your password" /></div>
+      <div id="error-msg"></div>
+      <button class="btn-primary" onclick="doLogin()">Sign In</button>
+      <p class="modal-switch">Don't have an account? <a onclick="switchModal('loginModal','signupModal')">Sign up</a></p>
+    </div>
+  </div>
+
+  <!-- SIGNUP MODAL -->
+  <div class="modal-overlay" id="signupModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('signupModal')">✕</button>
+      <div class="modal-logo"><div class="brand"><span>ACADEMIA</span><span>3</span><span>60</span></div></div>
+      <h2>Create Account</h2>
+      <p class="sub">Start your research journey today</p>
+      <div class="form-group"><label>Full Name</label><input type="text" id="signup-name" placeholder="Your full name" /></div>
+      <div class="form-group"><label>Email Address</label><input type="text" id="signup-email" placeholder="you@example.com" /></div>
+      <div class="form-group"><label>Password</label><input type="password" id="signup-password" placeholder="Create a password" /></div>
+      <div id="signup-error"></div>
+      <button class="btn-primary" onclick="doSignup()">Create Account</button>
+      <p class="modal-switch">Already have an account? <a onclick="switchModal('signupModal','loginModal')">Sign in</a></p>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-area" onclick="showHome()">
+      <div class="logo-text">
+        <div class="name"><span class="a">ACADEMIA</span><span class="c">3</span><span class="e">60</span></div>
+        <div class="tagline">Research Topic Guidance</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="ai-badge">⭐ AI-Powered</div>
+      <div id="auth-btns">
+        <button class="header-btn btn-login" onclick="openModal('loginModal')">Log In</button>
+        <button class="header-btn btn-signup" onclick="openModal('signupModal')">Sign Up</button>
+      </div>
+      <div class="user-info" id="user-info">
+        <div class="user-avatar" id="user-avatar">U</div>
+        <span class="user-name" id="user-name-display"></span>
+        <button class="btn-logout" onclick="doLogout()">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME PAGE -->
+  <div id="home-page">
+    <div class="left-border"></div>
+    <span class="hero-deco brain">🧠</span>
+    <span class="hero-deco book">📘</span>
+    <span class="hero-deco cap">🎓</span>
+    <span class="hero-deco pencil">✏️</span>
+    <span class="hero-deco bulb">💡</span>
+    <div class="hero-content">
+      <h1>Find Your Perfect Research Topic</h1>
+      <p>Get intelligent suggestions, analyze topic strength, and generate comprehensive proposals</p>
+      <div class="feature-cards">
+        <div class="feat-card orange" onclick="goToApp('topic')"><div class="feat-icon">📖</div><h3>Smart Suggestions</h3><p>AI-driven topic recommendations</p></div>
+        <div class="feat-card yellow" onclick="goToApp('strength')"><div class="feat-icon">🎯</div><h3>Strength Analysis</h3><p>Evaluate topic feasibility</p></div>
+        <div class="feat-card green"  onclick="goToApp('proposal')"><div class="feat-icon">📋</div><h3>Proposal Builder</h3><p>Generate research proposals</p></div>
+        <div class="feat-card red"    onclick="goToApp('flashcard')"><div class="feat-icon">🗂️</div><h3>Flashcards</h3><p>Study key concepts</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP PAGE -->
+  <div id="app-page">
+    <div class="app-inner">
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="topic"     onclick="switchTab('topic')">Topic Suggester</button>
+        <button class="tab-btn"        data-tab="strength"  onclick="switchTab('strength')">Strength Checker</button>
+        <button class="tab-btn"        data-tab="proposal"  onclick="switchTab('proposal')">Proposal Generator</button>
+        <button class="tab-btn"        data-tab="flashcard" onclick="switchTab('flashcard')">Flashcards</button>
+      </div>
+
+      <!-- TOPIC SUGGESTER -->
+      <div class="tab-panel active" id="panel-topic">
+        <div class="panel-card">
+          <div class="panel-header"><div class="panel-icon">💡</div><div><div class="panel-title">Topic Suggester</div><div class="panel-subtitle">Select your field and academic level to receive personalized research topic suggestions</div></div></div>
+          <div class="two-col">
+            <div><label class="field-label">Research Field</label><div class="select-wrapper"><select id="topic-field"><option value="">Select a field</option><option>Computer Science</option><option>Information Technology</option><option>Artificial Intelligence</option><option>Data Science</option><option>Cybersecurity</option><option>Business Administration</option><option>Economics</option><option>Public Health</option><option>Environmental Science</option><option>Education</option><option>Social Sciences</option><option>Engineering</option><option>Medicine & Healthcare</option><option>Law</option><option>Agriculture</option></select></div></div>
+            <div><label class="field-label">Academic Level</label><div class="select-wrapper"><select id="topic-level"><option value="">Select your level</option><option>Undergraduate (100-200 Level)</option><option>Undergraduate (300-400 Level)</option><option>HND / Diploma</option><option>Postgraduate (Masters)</option><option>Postgraduate (PhD)</option></select></div></div>
+          </div>
+          <button class="action-btn orange" onclick="generateTopics()">💡 Generate Suggestions</button>
+          <div class="loading" id="topic-loading"><div class="spinner"></div> Generating topic suggestions…</div>
+          <div class="result-area" id="topic-result"><div class="result-header"><div class="result-title">📋 Suggested Research Topics</div><button class="copy-btn" onclick="copyResult('topic-result-text')">Copy</button></div><div id="topic-result-text"></div></div>
+        </div>
+      </div>
+
+      <!-- STRENGTH CHECKER -->
+      <div class="tab-panel" id="panel-strength">
+        <div class="panel-card">
+          <div class="panel-header"><div class="panel-icon">🎯</div><div><div class="panel-title">Research Topic Strength Checker</div><div class="panel-subtitle">Enter your research topic to receive a comprehensive strength analysis</div></div></div>
+          <div class="field-group"><label class="field-label">Research Topic</label><textarea id="strength-topic" placeholder="E.g., The Impact of Artificial Intelligence on Healthcare Diagnosis Accuracy in Rural Communities"></textarea><div class="field-hint">Be as specific as possible. Include your research focus, methodology, and target population if applicable.</div></div>
+          <button class="action-btn yellow" onclick="analyzeStrength()">🎯 Analyze Topic Strength</button>
+          <div class="loading" id="strength-loading"><div class="spinner"></div> Analyzing topic strength…</div>
+          <div class="strength-meter" id="strength-meter"><div class="meter-label"><span>Overall Strength Score</span><span id="strength-score-label">0/100</span></div><div class="meter-bar"><div class="meter-fill" id="strength-fill" style="background:var(--yellow);"></div></div><span class="score-badge" id="strength-badge"></span></div>
+          <div class="result-area" id="strength-result"><div class="result-header"><div class="result-title">📊 Strength Analysis Report</div><button class="copy-btn" onclick="copyResult('strength-result-text')">Copy</button></div><div id="strength-result-text"></div></div>
+        </div>
+      </div>
+
+      <!-- PROPOSAL GENERATOR -->
+      <div class="tab-panel" id="panel-proposal">
+        <div class="panel-card">
+          <div class="panel-header"><div class="panel-icon">📋</div><div><div class="panel-title">Research Proposal Generator</div><div class="panel-subtitle">Generate a comprehensive research proposal based on your topic and parameters</div></div></div>
+          <div class="field-group"><label class="field-label">Research Topic</label><input type="text" id="proposal-topic" placeholder="E.g., Machine Learning Applications in Climate Change Prediction" /></div>
+          <div class="two-col">
+            <div><label class="field-label">Research Field</label><div class="select-wrapper"><select id="proposal-field"><option value="">Select field</option><option>Computer Science</option><option>Information Technology</option><option>Artificial Intelligence</option><option>Data Science</option><option>Cybersecurity</option><option>Business Administration</option><option>Economics</option><option>Public Health</option><option>Environmental Science</option><option>Education</option><option>Social Sciences</option><option>Engineering</option><option>Medicine & Healthcare</option></select></div></div>
+            <div><label class="field-label">Research Duration (months)</label><div class="select-wrapper"><select id="proposal-duration"><option value="">Select duration</option><option>1 – 3 months</option><option>3 – 6 months</option><option>6 – 12 months</option><option>12 – 18 months</option><option>18 – 24 months</option><option>24+ months</option></select></div></div>
+          </div>
+          <button class="action-btn green" onclick="generateProposal()">📋 Generate Research Proposal</button>
+          <div class="loading" id="proposal-loading"><div class="spinner"></div> Generating your proposal…</div>
+          <div class="result-area" id="proposal-result"><div class="result-header"><div class="result-title">📄 Research Proposal</div><button class="copy-btn" onclick="copyResult('proposal-result-text')">Copy</button></div><div id="proposal-result-text"></div></div>
+        </div>
+      </div>
+
+      <!-- FLASHCARDS -->
+      <div class="tab-panel" id="panel-flashcard">
+        <div class="panel-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;">
+            <div><div class="panel-title" style="font-family:'Playfair Display',serif;font-size:22px;font-weight:800;">Study Flashcards</div><div class="panel-subtitle">Master research concepts and terminology</div></div>
+            <button class="create-fc-btn" onclick="toggleCreateForm()">＋ Create Flashcard</button>
+          </div>
+          <div class="create-fc-form" id="create-fc-form">
+            <h4>➕ New Flashcard</h4>
+            <div class="form-row"><div><label class="field-label">Category</label><input type="text" id="fc-new-cat" placeholder="e.g. Research Basics" /></div><div><label class="field-label">Question</label><input type="text" id="fc-new-q" placeholder="Enter question" /></div></div>
+            <div class="field-group"><label class="field-label">Answer</label><textarea id="fc-new-a" placeholder="Enter the answer" style="min-height:70px;"></textarea></div>
+            <div class="form-actions"><button class="mini-btn cancel" onclick="toggleCreateForm()">Cancel</button><button class="mini-btn save" onclick="saveFlashcard()">Save Card</button></div>
+          </div>
+          <div class="flashcard-controls">
+            <div class="fc-filter">
+              <label class="field-label" style="margin:0;">Filter by Category:</label>
+              <div class="select-wrapper" style="width:180px;"><select id="fc-filter" onchange="filterCards()"><option value="all">All Categories</option></select></div>
+              <span id="fc-count" style="font-size:13px;color:var(--muted);font-weight:600;"></span>
+            </div>
+          </div>
+          <div class="flashcard-stage" id="fc-stage" onclick="revealAnswer()">
+            <div class="fc-category" id="fc-cat-label">Research Basics</div>
+            <div class="fc-type">📖 <span id="fc-side-label">Question</span></div>
+            <div class="fc-question" id="fc-q-text">Loading…</div>
+            <div class="fc-answer" id="fc-a-text"></div>
+            <div class="fc-reveal" id="fc-reveal-hint">Click to reveal answer</div>
+          </div>
+          <div class="fc-nav">
+            <button class="fc-nav-btn" onclick="prevCard()">← Previous</button>
+            <span class="fc-counter" id="fc-counter">1 / 6</span>
+            <button class="fc-nav-btn" onclick="nextCard()">Next →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <footer>© 2026 <span>Academia 360</span>. Empowering research excellence.</footer>
+  </div>
+
+  <!-- JS FILES — order matters! -->
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/topics.js"></script>
+  <script src="js/strength.js"></script>
+  <script src="js/proposal.js"></script>
+  <script src="js/flashcards.js"></script>
+
+</body>
+</html>
